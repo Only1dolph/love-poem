@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ify 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #0f172a, #020617);
+  color: #e5e7eb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 420px;
+  width: 92%;
+  background: rgba(255,255,255,0.05);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 0 30px rgba(0,0,0,0.4);
+  overflow-y: auto;
+  max-height: 90vh;
+  position: relative;
+  z-index: 1;
+}
+
+h1 {
+  text-align: center;
+  color: #fda4af;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  background: #fda4af;
+  color: #020617;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #fb7185;
+}
+
+.letter {
+  display: none;
+  animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(15px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+p {
+  line-height: 1.7;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.signature {
+  margin-top: 20px;
+  font-weight: bold;
+  color: #fda4af;
+}
+
+.message {
+  color: #fb7185;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.emoji {
+  position: absolute;
+  font-size: 20px;
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <!-- PASSWORD SCREEN -->
+  <div id="passwordScreen">
+    <h1>Heyyy 👀💖</h1>
+    <p>Enter the secret password to see the letter:</p>
+    <input type="text" id="passwordInput" placeholder="Type password here 😌">
+    <button onclick="checkPassword()">Enter</button>
+    <div id="passMessage" class="message"></div>
+  </div>
+
+  <!-- NAME SCREEN -->
+  <div id="intro" style="display:none;">
+    <h1>Heyyy 👀💖</h1>
+    <p>Before you read this… what’s your name?</p>
+    <input type="text" id="nameInput" placeholder="Type your name here 😌">
+    <button onclick="showLetter()">Continue</button>
+    <div id="nameMessage" class="message"></div>
+  </div>
+
+  <!-- LETTER SCREEN -->
+  <div class="letter" id="letter">
+    <h1>Hey <span id="name"></span> 💖</h1>
+    <div id="letterContent"></div>
+    <div class="signature">— Dolph 💫</div>
+  </div>
+</div>
+
+<script>
+const PASSWORD = "mygirlify";
+
+const letterLines = [
+  "I don’t even know how to start this properly because you’re one of those people that just *exist* and somehow make life lighter without trying.",
+  "Four years is a long time. That’s not small at all. That’s laughter, madness, deep talks, random gist, and being real when the world is fake. You’ve been solid in ways you probably don’t even notice.",
+  "You’re crazy — in a good way. The kind of crazy that makes moments memorable and people comfortable being themselves. I appreciate you more than I say, and I don’t take you for granted.",
+  "This isn’t me doing too much, and it’s not me doing too little either. It’s just me saying: you matter, you’re special, and you’re one of my realest home girls fr.",
+  "Ify, never forget that someone out here genuinely smiles when your name pops up. Always rooting for you, always got your back — no pressure, no stress, just real energy."
+];
+
+// Password validation
+function checkPassword() {
+  const input = document.getElementById("passwordInput").value.trim();
+  const msg = document.getElementById("passMessage");
+  if (input === PASSWORD) {
+    document.getElementById("passwordScreen").style.display = "none";
+    document.getElementById("intro").style.display = "block";
+    msg.textContent = "";
+  } else {
+    msg.textContent = "Wrong password 😭 Try again!";
+  }
+}
+
+// Name input
+function showLetter() {
+  const name = document.getElementById("nameInput").value.trim();
+  const msg = document.getElementById("nameMessage");
+  if (name === "") {
+    msg.textContent = "Type your name first na 😭";
+    return;
+  }
+  msg.textContent = "";
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("letter").style.display = "block";
+  document.getElementById("name").textContent = name;
+  typeLetter();
+  startEmojiRain();
+}
+
+// Typing effect
+function typeLetter() {
+  const container = document.getElementById("letterContent");
+  let lineIndex = 0;
+  let charIndex = 0;
+
+  function typeNextChar() {
+    if (lineIndex >= letterLines.length) return;
+
+    const line = letterLines[lineIndex];
+    if (charIndex < line.length) {
+      container.innerHTML += line[charIndex];
+      charIndex++;
+      setTimeout(typeNextChar, 30);
+    } else {
+      container.innerHTML += "<br><br>";
+      lineIndex++;
+      charIndex = 0;
+      setTimeout(typeNextChar, 300);
+    }
+  }
+
+  typeNextChar();
+}
+
+// Optimized Emoji rain
+function startEmojiRain() {
+  const emojis = ["💖","✨","🌸","💫","💎"];
+  let activeEmojis = 0;
+  const maxEmojis = 20;
+
+  setInterval(() => {
+    if (activeEmojis >= maxEmojis) return;
+    activeEmojis++;
+
+    const emoji = document.createElement("div");
+    emoji.classList.add("emoji");
+    emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    emoji.style.left = Math.random() * window.innerWidth + "px";
+    emoji.style.top = "-30px";
+    document.body.appendChild(emoji);
+
+    const fallSpeed = 2 + Math.random() * 2;
+
+    function fall() {
+      const top = parseFloat(emoji.style.top);
+      if (top < window.innerHeight + 30) {
+        emoji.style.top = top + fallSpeed + "px";
+        requestAnimationFrame(fall);
+      } else {
+        emoji.remove();
+        activeEmojis--;
+      }
+    }
+    fall();
+  }, 700);
+}
+</script>
+
+</body>
+</html>
